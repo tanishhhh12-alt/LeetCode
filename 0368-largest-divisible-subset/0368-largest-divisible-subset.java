@@ -31,6 +31,7 @@ class Solution {
             ans.add(nums[li]);
             li = pi[li];
         }
+        Collections.reverse(ans);
         return ans;
     }
 }
