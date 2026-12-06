@@ -1,38 +1,28 @@
 class Solution {
-    int [][] dp;
+    boolean [][] dp;
     public int countSubstrings(String s) {
-        dp = new int[s.length()][s.length()];
-        for(int[] row : dp){
-            Arrays.fill(row,-1);
-        }
+        dp = new boolean[s.length()][s.length()];
         int count =0;
-        for(int i =0;i<s.length();i++){
-            for(int j =i;j<s.length();j++){
-                if(check(s, i,j)){
-                    count++;
-                }
-            }
-        }
-        return count;
-    }
+      
+        for(int l  =1;l<=s.length();l++ ){
+            for(int i =0;i +l-1<s.length();i++){
+            int j =i + l-1;
 
-    public boolean check(String s,int i,int j){
-        if(i>=j){
-            return true;
-        }
-        if(dp[i][j] != -1){
-            return dp[i][j] == 1;
-        }
-        if(s.charAt(i) == s.charAt(j)){
-            boolean val =  check(s,i+1,j-1);
-            if(val == true){
-                dp[i][j] =1;
+            if(i == j){
+                dp[i][j] = true;
+            }else if(i+1 == j){
+                dp[i][j] = (s.charAt(i) == s.charAt(j));
             }else{
-                dp[i][j] =0;
+                dp[i][j] =((s.charAt(i) == s.charAt(j)) && dp[i+1][j-1]);
             }
-            return val;
+            if(dp[i][j]){
+                count++;
+            }
         }
-        dp[i][j] = 0;
-        return false;
+        }
+
+        return count;
+
+
     }
 }
