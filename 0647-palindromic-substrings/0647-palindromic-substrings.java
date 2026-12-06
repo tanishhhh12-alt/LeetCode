@@ -3,7 +3,7 @@ class Solution {
         int count =0;
         for(int i =0;i<s.length();i++){
             for(int j =i;j<s.length();j++){
-                if(isPallind(s, i,j)){
+                if(check(s, i,j)){
                     count++;
                 }
             }
@@ -11,14 +11,13 @@ class Solution {
         return count;
     }
 
-    public boolean isPallind(String s,int i,int j){
-        while(i <j){
-            if(s.charAt(i) != s.charAt(j)){
-                return false;
-            }
-            i++;
-            j--;
+    public boolean check(String s,int i,int j){
+        if(i>=j){
+            return true;
         }
-        return true;
+        if(s.charAt(i) == s.charAt(j)){
+            return check(s,i+1,j-1);
+        }
+        return false;
     }
 }
