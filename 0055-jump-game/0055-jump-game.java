@@ -1,17 +1,23 @@
 class Solution {
     public boolean canJump(int[] nums) {
-        if(nums.length == 1){
+        Boolean[] dp = new Boolean[nums.length+1];
+        return solve(nums,0,dp);
+    }
+
+    public Boolean solve(int[] nums,int i,Boolean[] dp){
+        if(i>=nums.length-1){
             return true;
         }
-        int max =0;
-        for(int i =0;i<nums.length;i++){
-            if(i<=max){
-                max = Math.max(max,i+nums[i]);
-            }else{
-                break;
-            }
-            if(max>=nums.length-1) return true;
+        if(dp[i] != null){
+            return dp[i];
         }
-        return false;
+        int maxjump = nums[i];
+
+        for(int j =1;j<=maxjump;j++){
+            if(solve(nums,i+j,dp)){
+                return dp[i] = true;
+            }
+        }
+        return dp[i] = false;
     }
 }
